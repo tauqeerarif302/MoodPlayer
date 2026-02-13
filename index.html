@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+  <title>MoodPlayer - Your Mood, Your Music</title>
+</head>
+
+<body>
+  <div id="app">
+    <div id="animated-bg">
+      <div class="mesh-gradient">
+        <div class="mesh-ball ball-1"></div>
+        <div class="mesh-ball ball-2"></div>
+        <div class="mesh-ball ball-3"></div>
+        <div class="mesh-ball ball-4"></div>
+      </div>
+      <div class="texture-overlay"></div>
+      <div class="vignette-overlay"></div>
+    </div>
+    <main class="glass-container">
+      <header>
+        <h1>MoodPlayer</h1>
+        <p>How are you feeling today?</p>
+      </header>
+
+      <section id="mood-selector">
+        <!-- Mood buttons will be injected here -->
+      </section>
+
+      <section id="playlist-container">
+        <div class="playlist-header">
+          <h2 id="current-mood-name">Select a Mood</h2>
+          <div id="mood-icon"></div>
+        </div>
+        <div id="songs-list" class="songs-grid">
+          <!-- Songs will be injected here -->
+        </div>
+      </section>
+    </main>
+
+    <div id="player-bar" class="player-bar hidden">
+      <div class="player-content">
+        <div class="song-details">
+          <img id="player-album-art" src="" alt="">
+          <div class="player-info">
+            <h4 id="player-track-title">Track Title</h4>
+            <p id="player-artist-name">Artist Name</p>
+          </div>
+        </div>
+        <div class="player-controls">
+          <button id="global-play-pause" class="control-btn">
+            <svg id="play-pause-icon" width="24" height="24" viewBox="0 0 24 24">
+              <path d="M8 5v14l11-7z" />
+            </svg>
+          </button>
+        </div>
+        <div id="player-progress-container" class="progress-container">
+          <div id="player-progress-bar" class="progress-bar"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+
+  <!-- SVG Filter for Grain/Noise -->
+  <svg style="display: none;">
+    <filter id="noiseFilter">
+      <feTurbulence type="fractalNoise" baseFrequency="0.6" numOctaves="3" stitchTiles="stitch" />
+    </filter>
+  </svg>
+</body>
+
+</html>
